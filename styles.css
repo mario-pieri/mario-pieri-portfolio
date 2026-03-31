@@ -5,18 +5,18 @@
 }
 
 :root {
-    --primary-color: #5a7a8c;
+    --primary-color: #4c49ce;
     --secondary-color: #6b8fa1;
-    --text-color: #2c3e50;
+    --text-color: #0c0d12;
     --dark-bg: #e8eaed;
-    --card-bg: #f5f6f8;
+    --card-bg: #10181a00;
     --accent-color: #d4d8dd;
     --white: #ffffff;
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
 body {
-   font-family: 'Franklin Gothic Demi Cond', 'Arial', 'Helvetica', sans-serif;
+   font-family: 'Franklin Gothic Demi', 'Arial', 'Helvetica', sans-serif;
     line-height: 1.6;
     color: var(--text-color);
     background-color: var(--dark-bg);
@@ -80,6 +80,11 @@ body {
 .portfolio {
     padding: 100px 2rem;
     background: var(--dark-bg);
+    background-image: url('assets/background.jpg');
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     min-height: 100vh;
 }
 
@@ -98,6 +103,11 @@ body {
 
 .portfolio-item {
     background: var(--card-bg);
+    background-image: url('assets/background.jpg');
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     overflow: hidden;
     box-shadow: var(--shadow);
     transition: all 0.3s ease;
