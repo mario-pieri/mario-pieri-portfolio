@@ -1,101 +1,245 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mario Pieri - Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="css/animations.css">
-</head>
-<body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">Mario Pieri</div>
-            <ul class="nav-menu">
-                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    <!-- Portfolio Section (Now First!) -->
-    <section id="portfolio" class="portfolio">
-        <div class="container">
-            <h1 class="portfolio-title fade-in">My Work</h1>
-            <div class="portfolio-grid">
-                <div class="portfolio-item slide-in">
-                    <div class="portfolio-image">
-                        <img src="assets/images/project1.jpg" alt="Project 1">
-                    </div>
-                    <h3>Project 1</h3>
-                    <p>Description of your project goes here</p>
-                </div>
-                <div class="portfolio-item slide-in">
-                    <div class="portfolio-image">
-                        <img src="assets/images/project2.jpg" alt="Project 2">
-                    </div>
-                    <h3>Project 2</h3>
-                    <p>Description of your project goes here</p>
-                </div>
-                <div class="portfolio-item slide-in">
-                    <div class="portfolio-image">
-                        <img src="assets/images/project3.jpg" alt="Project 3">
-                    </div>
-                    <h3>Project 3</h3>
-                    <p>Description of your project goes here</p>
-                </div>
-                <div class="portfolio-item slide-in">
-                    <div class="portfolio-image">
-                        <img src="assets/images/project4.jpg" alt="Project 4">
-                    </div>
-                    <h3>Project 4</h3>
-                    <p>Description of your project goes here</p>
-                </div>
-                <div class="portfolio-item slide-in">
-                    <div class="portfolio-image">
-                        <img src="assets/images/project5.jpg" alt="Project 5">
-                    </div>
-                    <h3>Project 5</h3>
-                    <p>Description of your project goes here</p>
-                </div>
-                <div class="portfolio-item slide-in">
-                    <div class="portfolio-image">
-                        <img src="assets/images/project6.jpg" alt="Project 6">
-                    </div>
-                    <h3>Project 6</h3>
-                    <p>Description of your project goes here</p>
-                </div>
-            </div>
-        </div>
-    </section>
+:root {
+    --primary-color: #5a7a8c;
+    --secondary-color: #6b8fa1;
+    --text-color: #2c3e50;
+    --dark-bg: #e8eaed;
+    --card-bg: #f5f6f8;
+    --accent-color: #d4d8dd;
+    --white: #ffffff;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2>About Me</h2>
-            <p>I'm Mario Pieri, a creative developer passionate about building beautiful and functional websites. I love working with HTML, CSS, and creating engaging user experiences with smooth animations and modern design.</p>
-        </div>
-    </section>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--dark-bg);
+    background-image: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect fill="%23e8eaed" width="100" height="100"/><circle cx="50" cy="50" r="30" fill="%235a7a8c" opacity="0.03"/></svg>');
+    background-attachment: fixed;
+}
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2>Get In Touch</h2>
-            <p>Feel free to reach out! You can contact me via email or follow me on social media.</p>
-            <div class="contact-links">
-                <a href="mailto:mariopieri99@gmail.com" class="contact-button">Send Email</a>
-                <a href="https://instagram.com" target="_blank" class="contact-button instagram">Instagram</a>
-            </div>
-        </div>
-    </section>
+/* Navigation */
+.navbar {
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--primary-color);
+}
 
-    <!-- Footer -->
-    <footer class="footer">
-        <p>&copy; 2026 Mario Pieri. All rights reserved.</p>
-    </footer>
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-    <script src="js/script.js"></script>
-</body>
-</html>
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-color);
+    transition: color 0.3s ease;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+}
+
+/* Container */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Portfolio Section (Now Hero) */
+.portfolio {
+    padding: 100px 2rem;
+    background: var(--dark-bg);
+    min-height: 100vh;
+}
+
+.portfolio-title {
+    font-size: 3rem;
+    margin-bottom: 3rem;
+    text-align: center;
+    color: var(--primary-color);
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 0;
+}
+
+.portfolio-item {
+    background: var(--card-bg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(90, 122, 140, 0.15);
+}
+
+.portfolio-item:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 15px 40px rgba(90, 122, 140, 0.15);
+    border-color: var(--primary-color);
+}
+
+.portfolio-image {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: var(--accent-color);
+}
+
+.portfolio-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.portfolio-item:hover .portfolio-image img {
+    transform: scale(1.05);
+}
+
+.portfolio-item h3 {
+    padding: 1.5rem 1rem 0.5rem;
+    color: var(--primary-color);
+    font-size: 1.3rem;
+}
+
+.portfolio-item p {
+    padding: 0 1rem 1.5rem;
+    color: var(--text-color);
+    font-size: 0.95rem;
+}
+
+/* About Section */
+.about {
+    padding: 80px 2rem;
+    background: var(--card-bg);
+    text-align: center;
+    border-top: 2px solid var(--primary-color);
+}
+
+.about h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+.about p {
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.8;
+    color: var(--text-color);
+}
+
+/* Contact Section */
+.contact {
+    background: var(--card-bg);
+    color: var(--text-color);
+    padding: 80px 2rem;
+    text-align: center;
+    border-top: 2px solid var(--primary-color);
+}
+
+.contact h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.contact p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: var(--text-color);
+}
+
+.contact-links {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.contact-button {
+    background: var(--dark-bg);
+    color: var(--primary-color);
+    padding: 0.8rem 2rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    border: 2px solid var(--primary-color);
+    font-weight: 600;
+}
+
+.contact-button:hover {
+    background: var(--primary-color);
+    color: var(--white);
+    transform: scale(1.05);
+}
+
+.contact-button.instagram:hover {
+    background: #a0827d;
+    color: var(--white);
+    border-color: #a0827d;
+}
+
+/* Footer */
+.footer {
+    background: var(--dark-bg);
+    color: var(--text-color);
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid rgba(90, 122, 140, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .portfolio-title {
+        font-size: 2rem;
+    }
+
+    .nav-menu {
+        gap: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-links {
+        flex-direction: column;
+    }
+
+    .contact-button {
+        width: 100%;
+    }
+}
